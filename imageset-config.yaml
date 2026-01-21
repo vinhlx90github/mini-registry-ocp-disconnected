@@ -1,0 +1,26 @@
+kind: ImageSetConfiguration
+apiVersion: mirror.openshift.io/v2alpha1
+mirror:
+  platform:
+    channels:
+      - name: stable-4.20
+        type: ocp
+
+  operators:
+    - catalog: registry.redhat.io/redhat/redhat-operator-index:v4.20
+      packages:
+        - name: advanced-cluster-management
+          channels:
+            - name: stable
+        - name: rhacs-operator
+          channels:
+            - name: stable
+        - name: openshift-gitops-operator
+          channels:
+            - name: latest
+        - name: openshift-pipelines-operator-rh
+          channels:
+            - name: stable
+
+  additionalImages:
+    - name: registry.redhat.io/ubi9/ubi:latest
